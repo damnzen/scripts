@@ -78,7 +78,8 @@ Filmarks.prototype.lookup = function(id, limit, contents, type){
     default :
       id = "" + id;
   }
-  var url = "https://api." + (id.indexOf("movie") == 0 ? "filmarks" : "dramarks") + ".com/v2/" + id + "?contents=" + encodeURIComponent(contents) +  "&limit=" + limit;
+  //var url = "https://api." + (id.indexOf("movie") == 0 ? "filmarks" : "dramarks") + ".com/v2/" + id + "?contents=" + encodeURIComponent(contents) +  "&limit=" + limit;
+  var url = "https://api.filmarks.com/v2/" + id + "?contents=" + encodeURIComponent(contents) +  "&limit=" + limit;
   
   var req = http();
   var res = req.get(url);
