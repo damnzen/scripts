@@ -34,6 +34,7 @@ Filmarks.prototype.autocompleteMovie = function(query, limit){
   var url = "https://api.filmarks.com/v2/movies?autocomplete=1&limit=" + limit + "&q=" + encodeURIComponent(query);
   var req = http();
   var res = req.get(url);
+  if (res.body == "Not Found") return []
   var json = JSON.parse(res.body);
   
   var rs = json["movies"];
@@ -43,9 +44,11 @@ Filmarks.prototype.autocompleteMovie = function(query, limit){
 
 Filmarks.prototype.autocompleteTv = function(query, limit){
   limit = limit || 10;
+//  var url = "https://api.dramarks.com/api/v2/drama/seasons?autocomplete=1&limit=" + limit + "&q=" + encodeURIComponent(query);
   var url = "https://api.dramarks.com/api/v2/drama/seasons?autocomplete=1&limit=" + limit + "&q=" + encodeURIComponent(query);
   var req = http();
   var res = req.get(url);
+  if (res.body == "Not Found") return []
   var json = JSON.parse(res.body);
   
   var rs = json["seasons"];
