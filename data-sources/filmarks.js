@@ -26,7 +26,7 @@ Filmarks.prototype.autocompleteForId= function(query, limit){
 
 Filmarks.prototype.autocomplete = function(query, limit){
   limit = limit || 10;
-  return this.autocompleteMovie(query, limit);
+  return this.autocompleteMovie(query, limit).concat(this.autocompleteTv(query, limit));
 }
 
 Filmarks.prototype.autocompleteMovie = function(query, limit){
