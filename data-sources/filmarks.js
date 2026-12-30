@@ -17,8 +17,8 @@ Filmarks.prototype.autocompleteForId= function(query, limit){
           title : r["compositeId"],
           //title : "dramas/" + r["seriesId"] + "/" + r["id"],
           thumb : r["imagePath"],
-          desc : r["title"],
-                    id : r["compositeId"],
+          desc : `${r["title"]} (${r["productionYear"]})`,
+          id : r["compositeId"],
                     }));
 
   return result
